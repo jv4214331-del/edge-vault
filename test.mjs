@@ -18,3 +18,17 @@ test('atomic rollback on conflict or malformed sample', () => {
   assert.equal(db.export().length,1);
   db.close();
 });
+
+test('inclusive range and rollback after malformed null', () => {
+  const db = openVault(':memory:');
+  try {
+    assert.throws(() => db.ingest([a, null]), /index 1/);
+    assert.equal(db.export().length, 0);
+    db.ingest([a, b]);
+    assert.deepEqual(db.export(100, 100).map(r => r.time), [100]);
+    assert.equal(db.export(101, 199).length, 0);
+    assert.throws(() => db.export(200, 100), RangeError);
+  } finally {
+    db.close();
+  }
+});

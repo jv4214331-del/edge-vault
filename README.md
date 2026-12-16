@@ -26,3 +26,9 @@ Los umbrales son ilustrativos: no son instrucciones para controlar equipos ni di
 ## Licencia
 
 [MIT](LICENSE)
+
+## Exportar un intervalo
+
+`node vault.mjs export station.db 1797436800 1797440400 > tramo.json`
+
+Ambos extremos se incluyen y se expresan en segundos Unix UTC. Omite el segundo para obtener todo desde el primero. La validación está en `samples.mjs`; las transacciones y consultas quedan en `vault.mjs`. Un registro inválido cancela el lote completo e indica su índice desde cero.
